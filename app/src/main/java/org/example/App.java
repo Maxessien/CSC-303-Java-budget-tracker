@@ -3,12 +3,30 @@
  */
 package org.example;
 
+import java.util.List;
+import java.util.Map;
+
 public class App {
+
     public String getGreeting() {
-        return "Hello World!";
+        return "Hello Worldjjj!";
     }
 
     public static void main(String[] args) {
+        List<CsvFields> validFieldsList = List.of(
+            new CsvFields("Product", false),
+            new CsvFields("Customer", false),
+            new CsvFields("Qtr 1", false),
+            new CsvFields("Qtr 2", false)
+        );
+        CsvParser parser = new CsvParser(
+            "C:/Users/Dell/Documents/projects/java-proj/SalesReport1.csv",
+            validFieldsList
+        );
+
+        List<Map<String, String>> list = parser.load();
+
+        System.out.println(list);
         System.out.println(new App().getGreeting());
     }
 }

@@ -1,0 +1,278 @@
+Product,Customer,Qtr 1,Qtr 2
+Alice Mutton,ANTON, $-   , $702.00 
+Alice Mutton,BERGS, $312.00 , $-   
+Alice Mutton,BOLID, $-   , $-   
+Alice Mutton,BOTTM," $1,170.00 ", $-   
+Alice Mutton,ERNSH," $1,123.20 ", $-   
+Alice Mutton,GODOS, $-   , $280.80 
+Alice Mutton,HUNGC, $62.40 , $-   
+Alice Mutton,PICCO, $-   ," $1,560.00 "
+Alice Mutton,RATTC, $-   , $592.80 
+Alice Mutton,REGGC, $-   , $-   
+Alice Mutton,SAVEA, $-   , $-   
+Alice Mutton,SEVES, $-   , $877.50 
+Alice Mutton,WHITC, $-   , $-   
+Aniseed Syrup,ALFKI, $-   , $-   
+Aniseed Syrup,BOTTM, $-   , $-   
+Aniseed Syrup,ERNSH, $-   , $-   
+Aniseed Syrup,LINOD, $544.00 , $-   
+Aniseed Syrup,QUICK, $-   , $600.00 
+Aniseed Syrup,VAFFE, $-   , $-   
+Boston Crab Meat,ANTON, $-   , $165.60 
+Boston Crab Meat,BERGS, $-   , $920.00 
+Boston Crab Meat,BONAP, $-   , $248.40 
+Boston Crab Meat,BOTTM, $551.25 , $-   
+Boston Crab Meat,BSBEV, $147.00 , $-   
+Boston Crab Meat,FRANS, $-   , $-   
+Boston Crab Meat,HILAA, $-   , $92.00 
+Boston Crab Meat,LAZYK, $147.00 , $-   
+Boston Crab Meat,LEHMS, $-   , $515.20 
+Boston Crab Meat,MAGAA, $-   , $-   
+Boston Crab Meat,OTTIK, $-   , $-   
+Boston Crab Meat,PERIC, $308.70 , $-   
+Boston Crab Meat,QUEEN, $26.46 , $-   
+Boston Crab Meat,QUICK, $-   , $-   
+Boston Crab Meat,RANCH, $294.00 , $-   
+Boston Crab Meat,SAVEA, $-   , $-   
+Boston Crab Meat,TRAIH, $-   , $36.80 
+Boston Crab Meat,VAFFE, $294.00 , $-   
+Camembert Pierrot,ANATR, $-   , $-   
+Camembert Pierrot,AROUT, $-   , $-   
+Camembert Pierrot,BERGS, $-   , $-   
+Camembert Pierrot,BOTTM, $-   , $-   
+Camembert Pierrot,CHOPS, $-   , $323.00 
+Camembert Pierrot,FAMIA, $-   , $346.80 
+Camembert Pierrot,FRANK, $-   , $-   
+Camembert Pierrot,FURIB, $544.00 , $-   
+Camembert Pierrot,GOURL, $-   , $-   
+Camembert Pierrot,LEHMS, $-   , $892.50 
+Camembert Pierrot,MEREP, $-   , $-   
+Camembert Pierrot,OTTIK, $-   , $-   
+Camembert Pierrot,QUEEN, $-   , $-   
+Camembert Pierrot,QUICK, $-   ," $2,427.60 "
+Camembert Pierrot,RICAR," $1,088.00 ", $-   
+Camembert Pierrot,RICSU," $1,550.40 ", $-   
+Camembert Pierrot,SAVEA, $-   , $-   
+Camembert Pierrot,WARTH, $-   , $693.60 
+Camembert Pierrot,WOLZA, $-   , $-   
+Chef Anton's Cajun Seasoning,BERGS, $-   , $-   
+Chef Anton's Cajun Seasoning,BONAP, $-   , $935.00 
+Chef Anton's Cajun Seasoning,EASTC, $-   , $-   
+Chef Anton's Cajun Seasoning,FOLKO, $-   ," $1,045.00 "
+Chef Anton's Cajun Seasoning,FURIB, $225.28 , $-   
+Chef Anton's Cajun Seasoning,MAGAA, $-   , $-   
+Chef Anton's Cajun Seasoning,QUEEN, $-   , $-   
+Chef Anton's Cajun Seasoning,QUICK, $-   , $990.00 
+Chef Anton's Cajun Seasoning,TRADH, $-   , $-   
+Chef Anton's Cajun Seasoning,WARTH, $-   , $-   
+Chef Anton's Gumbo Mix,MAGAA, $-   , $-   
+Chef Anton's Gumbo Mix,THEBI, $-   , $-   
+Filo Mix,AROUT, $-   , $210.00 
+Filo Mix,BERGS, $-   , $-   
+Filo Mix,BLONP, $112.00 , $-   
+Filo Mix,DUMON, $-   , $-   
+Filo Mix,FAMIA, $-   , $-   
+Filo Mix,LAUGB, $-   , $-   
+Filo Mix,NORTS, $-   , $42.00 
+Filo Mix,OLDWO, $-   , $-   
+Filo Mix,REGGC, $-   , $-   
+Filo Mix,RICAR, $-   , $490.00 
+Filo Mix,RICSU, $-   , $-   
+Filo Mix,TOMSP, $75.60 , $-   
+Filo Mix,VAFFE, $-   , $-   
+Filo Mix,VINET, $-   , $-   
+Gorgonzola Telino,AROUT, $-   , $-   
+Gorgonzola Telino,BLONP, $-   , $593.75 
+Gorgonzola Telino,BONAP, $-   , $-   
+Gorgonzola Telino,CACTU, $-   , $-   
+Gorgonzola Telino,ERNSH, $-   , $-   
+Gorgonzola Telino,FOLKO, $-   , $-   
+Gorgonzola Telino,GOURL, $140.00 , $-   
+Gorgonzola Telino,HANAR, $-   , $-   
+Gorgonzola Telino,HILAA, $-   , $-   
+Gorgonzola Telino,HUNGO, $-   , $600.00 
+Gorgonzola Telino,LEHMS, $-   , $250.00 
+Gorgonzola Telino,OLDWO, $-   , $-   
+Gorgonzola Telino,PICCO, $-   , $-   
+Gorgonzola Telino,QUEEN, $-   , $-   
+Gorgonzola Telino,QUICK, $-   , $584.37 
+Gorgonzola Telino,RATTC, $-   , $421.25 
+Gorgonzola Telino,RICSU, $-   , $375.00 
+Gorgonzola Telino,SAVEA, $-   , $-   
+Gorgonzola Telino,SUPRD, $297.50 , $-   
+Gorgonzola Telino,TOMSP, $27.00 , $-   
+Gorgonzola Telino,TORTU, $-   , $250.00 
+Gorgonzola Telino,TRADH, $-   , $190.00 
+Gorgonzola Telino,WANDK, $-   , $-   
+Gorgonzola Telino,WARTH, $-   , $375.00 
+Grandma's Boysenberry Spread,GOURL, $-   , $-   
+Grandma's Boysenberry Spread,MEREP, $-   , $-   
+Ipoh Coffee,ANTON, $-   , $586.50 
+Ipoh Coffee,BERGS, $-   ," $2,760.00 "
+Ipoh Coffee,FURIB, $110.40 , $-   
+Ipoh Coffee,KOENE, $552.00 , $-   
+Ipoh Coffee,MAISD, $-   , $-   
+Ipoh Coffee,OLDWO, $-   , $-   
+Ipoh Coffee,PICCO, $-   ," $1,150.00 "
+Ipoh Coffee,QUICK, $-   , $-   
+Ipoh Coffee,SUPRD, $736.00 , $-   
+Ipoh Coffee,WELLI, $-   , $-   
+Ipoh Coffee,WILMK, $-   , $-   
+Jack's New England Clam Chowder,AROUT, $-   , $-   
+Jack's New England Clam Chowder,BERGS, $231.00 , $-   
+Jack's New England Clam Chowder,BLONP, $-   , $110.01 
+Jack's New England Clam Chowder,BOTTM, $154.00 , $-   
+Jack's New England Clam Chowder,CACTU, $-   , $96.50 
+Jack's New England Clam Chowder,FAMIA, $-   , $-   
+Jack's New England Clam Chowder,FRANK, $-   , $-   
+Jack's New England Clam Chowder,GOURL, $-   , $-   
+Jack's New England Clam Chowder,HUNGO, $-   , $694.80 
+Jack's New England Clam Chowder,LAUGB, $-   , $154.00 
+Jack's New England Clam Chowder,OTTIK, $-   , $82.51 
+Jack's New England Clam Chowder,PICCO, $-   , $-   
+Jack's New England Clam Chowder,REGGC, $-   , $-   
+Jack's New England Clam Chowder,SAVEA, $-   , $-   
+Jack's New England Clam Chowder,SEVES, $-   , $52.11 
+Jack's New England Clam Chowder,TOMSP, $-   , $135.10 
+Jack's New England Clam Chowder,VAFFE, $-   , $-   
+Jack's New England Clam Chowder,VINET, $-   , $-   
+Laughing Lumberjack Lager,FRANK, $-   , $-   
+Laughing Lumberjack Lager,LONEP, $-   , $98.00 
+Laughing Lumberjack Lager,PERIC, $-   , $420.00 
+Laughing Lumberjack Lager,THECR, $-   , $-   
+Longlife Tofu,FRANS, $-   , $-   
+Longlife Tofu,HILAA, $128.00 , $-   
+Longlife Tofu,MEREP, $240.00 , $-   
+Longlife Tofu,QUICK, $120.00 , $-   
+Longlife Tofu,VICTE, $-   , $-   
+Longlife Tofu,WARTH, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,BONAP, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,ERNSH, $-   , $820.95 
+Louisiana Fiery Hot Pepper Sauce,FRANR, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,FURIB, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,HANAR, $-   , $682.02 
+Louisiana Fiery Hot Pepper Sauce,HUNGO, $-   , $421.00 
+Louisiana Fiery Hot Pepper Sauce,LAMAI, $-   , $226.80 
+Louisiana Fiery Hot Pepper Sauce,LINOD, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,OTTIK, $-   , $599.92 
+Louisiana Fiery Hot Pepper Sauce,PICCO, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,QUICK, $423.36 , $-   
+Louisiana Fiery Hot Pepper Sauce,RATTC, $336.00 , $-   
+Louisiana Fiery Hot Pepper Sauce,RICAR, $588.00 , $-   
+Louisiana Fiery Hot Pepper Sauce,RICSU, $-   , $-   
+Louisiana Fiery Hot Pepper Sauce,VICTE, $-   , $-   
+Louisiana Hot Spiced Okra,ANTON, $-   , $-   
+Louisiana Hot Spiced Okra,EASTC, $-   , $408.00 
+Louisiana Hot Spiced Okra,ERNSH, $816.00 , $-   
+Louisiana Hot Spiced Okra,FOLKO, $-   , $-   
+Louisiana Hot Spiced Okra,LAMAI, $-   , $122.40 
+Louisiana Hot Spiced Okra,SUPRD, $693.60 , $-   
+Mozzarella di Giovanni,BOTTM, $-   , $-   
+Mozzarella di Giovanni,BSBEV, $-   , $34.80 
+Mozzarella di Giovanni,CONSH, $278.00 , $-   
+Mozzarella di Giovanni,FOLKO, $-   , $835.20 
+Mozzarella di Giovanni,GREAL, $-   , $313.20 
+Mozzarella di Giovanni,ISLAT, $-   , $-   
+Mozzarella di Giovanni,LEHMS, $-   , $695.00 
+Mozzarella di Giovanni,LINOD, $-   , $-   
+Mozzarella di Giovanni,MAGAA, $-   , $-   
+Mozzarella di Giovanni,MAISD, $-   , $-   
+Mozzarella di Giovanni,MORGK, $-   ," $1,044.00 "
+Mozzarella di Giovanni,QUICK, $-   , $-   
+Mozzarella di Giovanni,RICSU, $-   , $730.80 
+Mozzarella di Giovanni,SAVEA, $-   , $-   
+Mozzarella di Giovanni,SIMOB, $-   , $835.20 
+Mozzarella di Giovanni,VICTE," $1,112.00 ", $-   
+Northwoods Cranberry Sauce,BONAP, $-   , $340.00 
+Northwoods Cranberry Sauce,GOURL, $-   , $-   
+Northwoods Cranberry Sauce,LEHMS, $-   , $960.00 
+Northwoods Cranberry Sauce,QUEEN, $-   , $-   
+Northwoods Cranberry Sauce,WILMK, $-   , $-   
+Ravioli Angelo,ANTON, $-   , $87.75 
+Ravioli Angelo,AROUT, $-   , $-   
+Ravioli Angelo,BLAUS, $-   , $78.00 
+Ravioli Angelo,BONAP, $-   , $-   
+Ravioli Angelo,BSBEV, $-   , $117.00 
+Ravioli Angelo,PICCO, $-   , $-   
+Ravioli Angelo,TOMSP, $187.20 , $-   
+Ravioli Angelo,WARTH, $312.00 , $-   
+Sasquatch Ale,ANTON, $-   , $560.00 
+Sasquatch Ale,SAVEA, $-   , $-   
+Sasquatch Ale,THEBI, $-   , $-   
+Sasquatch Ale,TOMSP, $179.20 , $105.00 
+Sasquatch Ale,VAFFE, $-   , $-   
+Sasquatch Ale,WHITC, $372.40 , $-   
+Sir Rodney's Marmalade,ERNSH, $-   ," $3,159.00 "
+Sir Rodney's Marmalade,HUNGC, $-   , $-   
+Sir Rodney's Marmalade,LEHMS, $-   , $-   
+Sir Rodney's Marmalade,SEVES, $-   ," $1,093.50 "
+Sir Rodney's Scones,BLAUS, $-   , $-   
+Sir Rodney's Scones,BSBEV, $112.00 , $150.00 
+Sir Rodney's Scones,CHOPS, $-   , $-   
+Sir Rodney's Scones,DUMON, $-   , $-   
+Sir Rodney's Scones,ERNSH, $400.00 , $-   
+Sir Rodney's Scones,FOLIG, $-   , $-   
+Sir Rodney's Scones,FRANK, $-   , $-   
+Sir Rodney's Scones,GODOS, $-   , $54.00 
+Sir Rodney's Scones,GREAL, $-   , $-   
+Sir Rodney's Scones,KOENE, $272.00 , $-   
+Sir Rodney's Scones,LILAS, $240.00 , $-   
+Sir Rodney's Scones,LINOD, $-   , $-   
+Sir Rodney's Scones,MEREP, $-   , $-   
+Sir Rodney's Scones,OCEAN, $96.00 , $-   
+Sir Rodney's Scones,PRINI, $126.00 , $-   
+Sir Rodney's Scones,QUEEN, $216.00 , $-   
+Sir Rodney's Scones,QUICK, $-   , $-   
+Sir Rodney's Scones,RANCH, $-   , $-   
+Sir Rodney's Scones,SIMOB, $-   , $-   
+Sir Rodney's Scones,WANDK, $-   , $320.00 
+Sir Rodney's Scones,WHITC, $-   , $120.00 
+Steeleye Stout,BERGS, $115.20 , $-   
+Steeleye Stout,BSBEV, $-   , $360.00 
+Steeleye Stout,CACTU, $-   , $54.00 
+Steeleye Stout,EASTC, $504.00 , $-   
+Steeleye Stout,ERNSH, $-   , $-   
+Steeleye Stout,FOLIG, $-   , $-   
+Steeleye Stout,FRANK, $-   , $-   
+Steeleye Stout,FURIB, $-   , $306.00 
+Steeleye Stout,GREAL, $-   , $-   
+Steeleye Stout,LINOD, $-   , $-   
+Steeleye Stout,MEREP, $691.20 , $-   
+Steeleye Stout,QUEDE, $-   , $-   
+Steeleye Stout,VICTE, $-   , $540.00 
+Steeleye Stout,WARTH, $-   , $108.00 
+Steeleye Stout,WHITC, $-   , $-   
+Teatime Chocolate Biscuits,FAMIA, $124.83 , $-   
+Teatime Chocolate Biscuits,FRANK, $-   , $-   
+Teatime Chocolate Biscuits,FRANS, $-   , $-   
+Teatime Chocolate Biscuits,GODOS, $-   , $92.00 
+Teatime Chocolate Biscuits,GREAL, $-   , $-   
+Teatime Chocolate Biscuits,ISLAT, $-   , $-   
+Teatime Chocolate Biscuits,LINOD, $-   , $-   
+Teatime Chocolate Biscuits,QUEDE, $24.82 , $-   
+Teatime Chocolate Biscuits,QUEEN, $36.50 , $-   
+Teatime Chocolate Biscuits,QUICK, $-   , $-   
+Teatime Chocolate Biscuits,RICAR, $292.00 , $-   
+Teatime Chocolate Biscuits,SAVEA, $-   , $257.60 
+Teatime Chocolate Biscuits,SUPRD, $153.30 , $-   
+Teatime Chocolate Biscuits,TOMSP, $166.44 , $-   
+Teatime Chocolate Biscuits,TORTU, $-   , $-   
+Teatime Chocolate Biscuits,WANDK, $-   , $-   
+Teatime Chocolate Biscuits,WARTH, $146.00 , $-   
+Teatime Chocolate Biscuits,WELLI, $-   , $-   
+Uncle Bob's Organic Dried Pears,BONAP, $-   ," $1,275.00 "
+Uncle Bob's Organic Dried Pears,BSBEV, $720.00 , $-   
+Uncle Bob's Organic Dried Pears,FOLIG, $-   , $-   
+Uncle Bob's Organic Dried Pears,GOURL, $-   , $-   
+Uncle Bob's Organic Dried Pears,OTTIK, $-   , $-   
+Uncle Bob's Organic Dried Pears,QUICK, $-   , $-   
+Uncle Bob's Organic Dried Pears,SAVEA, $-   , $-   
+Uncle Bob's Organic Dried Pears,VAFFE, $-   , $-   
+Uncle Bob's Organic Dried Pears,VICTE, $364.80 , $300.00 
+Veggie-spread,ALFKI, $-   , $-   
+Veggie-spread,ERNSH," $2,281.50 ", $-   
+Veggie-spread,FOLIG, $-   , $-   
+Veggie-spread,HUNGO, $921.37 , $-   
+Veggie-spread,MORGK, $-   , $263.40 
+Veggie-spread,PICCO, $-   , $-   
+Veggie-spread,WHITC, $-   , $-   
