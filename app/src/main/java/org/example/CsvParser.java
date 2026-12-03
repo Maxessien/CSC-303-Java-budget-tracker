@@ -47,6 +47,30 @@ public class CsvParser {
         return true;
     }
 
+    private List<String> parseRow(String rowString){
+        List<String> parsedRow = new ArrayList<>();
+
+        String currentParsingVal = "";
+        List<String> quotes = new ArrayList<>();
+
+        for (String v: rowString.split("")){
+            if (!v.equals(",")) currentParsingVal += v;
+            else if (v.equals(",") && quotes.size() == 0) {
+                parsedRow.add(currentParsingVal);
+                currentParsingVal = "";
+            };
+
+            if (v.equals("\"")) {
+                if (quotes.contains("\"")) quotes.clear();
+                else quotes.add("\"");
+            };
+        }
+
+        parsedRow.add(currentParsingVal);
+
+        return parsedRow;
+    }
+
     public List<Map<String, String>> load() {
         List<Map<String, String>> list = new ArrayList<>();
         try {
@@ -59,21 +83,22 @@ public class CsvParser {
                 return list;
             }
 
-            String[] fields = lines.removeFirst().split(",");
+            List<String> fields = parseRow(lines.removeFirst());
 
-            if (!validateFields(Arrays.asList(fields))) {
+            if (!validateFields(fields)) {
                 System.out.println("validation fails");
                 reader.close();
                 return list;
             }
 
             for (String line : lines) {
-                System.out.println(line);
                 Map<String, String> map = new HashMap<String, String>();
-                String[] lineSplit = line.split(",");
+                List<String> lineSplit = parseRow(line);
 
-                for (int j = 0; j < lineSplit.length; j++) {
-                    map.put(fields[j], lineSplit[j]);
+                if (lineSplit.size() != fields.size()) continue;
+
+                for (int j = 0; j < lineSplit.size(); j++) {
+                    map.put(fields.get(j), lineSplit.get(j));
                 }
 
                 list.add(map);
