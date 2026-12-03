@@ -47,14 +47,25 @@ public class CsvParser {
     }
 
     private String normalizeColVal(String colVal) {
-        String newString = colVal.replace("\"\"", "\"");
+        if (colVal == null) return "";
+        String newColVal = colVal.replace("\"\"", "\"");
 
-        if (newString.isBlank()) return newString;
+        if (newColVal.isBlank()) return newColVal;
 
-        if (newString.startsWith("\"")) newString = newString.substring(1, newString.length());
-        if (newString.endsWith("\"")) newString = newString.substring(0, newString.length() - 1);
-        
-        return newString;
+        if (newColVal.startsWith("\"")) newColVal = newColVal.substring(1, newColVal.length());
+        if (newColVal.endsWith("\"")) newColVal = newColVal.substring(0, newColVal.length() - 1);
+
+        return newColVal;
+    }
+
+    private String denormalizeColVal(String colVal) {
+        if (colVal == null) return "";
+        String newColVal = colVal.replace("\"", "\"\"");
+
+        if (newColVal.contains(",") || newColVal.contains("\"\""))
+            newColVal = "\"" + newColVal + "\"";
+
+        return newColVal;
     }
 
     private List<String> parseRow(String rowString){
@@ -65,9 +76,9 @@ public class CsvParser {
 
         for (String v: rowString.split("")){
             if (
-                !v.equals(",") || 
+                !v.equals(",") ||
                 (v.equals(",") && quotes.size() != 0)
-            ) 
+            )
             currentParsingVal += v;
             else if (v.equals(",") && quotes.size() == 0) {
                 parsedRow.add(normalizeColVal(currentParsingVal));
@@ -123,7 +134,6 @@ public class CsvParser {
             return list;
         } catch (Exception e) {
             e.printStackTrace();
-            // throw e;
             return list;
         }
     }
@@ -134,7 +144,7 @@ public class CsvParser {
             String tableHeader = "";
 
             for (int i = 0; i < validFields.size(); i++) tableHeader +=
-                (i != 0 ? ",\"" : "\"") + validFields.get(i).name + "\"";
+                (i != 0 ? ",\"" : "") + denormalizeColVal(validFields.get(i).name);
 
             writer.write(tableHeader);
             writer.append("\n");
@@ -144,7 +154,7 @@ public class CsvParser {
                 for (int i = 0; i < validFields.size(); i++) {
                     String mapVal = map.get(validFields.get(i).name);
                     mapString +=
-                        (i != 0 ? ",\"" : "\"") + (mapVal != null ? mapVal : "") + "\"";
+                        (i != 0 ? ",\"" : "") + denormalizeColVal(mapVal != null ? mapVal : "");
                 }
                 writer.write(mapString);
                 writer.append("\n");
@@ -160,6 +170,7 @@ public class CsvParser {
 
             return true;
         } catch (Exception e) {
+            e.printStackTrace();
             return false;
         }
     }
