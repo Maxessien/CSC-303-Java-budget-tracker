@@ -1,5 +1,6 @@
 package org.example;
 
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.ArrayList;
@@ -23,12 +24,20 @@ class CsvFields {
  */
 public class CsvParser {
 
-    String filePath;
-    List<CsvFields> validFields;
+    private String filePath;
+    private List<CsvFields> validFields;
 
-    public CsvParser(String path, List<CsvFields> validFieldsList) {
+    CsvParser(String path, List<CsvFields> validFieldsList) {
         filePath = path;
         validFields = validFieldsList;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
+    }
+
+    public void setValidFields(List<CsvFields> validFields) {
+        this.validFields = validFields;
     }
 
     private Boolean validateFields(List<String> fields) {
@@ -96,6 +105,22 @@ public class CsvParser {
         return parsedRow;
     }
 
+    public Boolean initCsvFile(){
+        File file = new File(filePath);
+
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (Exception e) {
+                e.printStackTrace();
+                return false;
+            }
+            saveToCsv(List.of());
+        };
+
+        return true;
+    }
+
     public List<Map<String, String>> load() {
         List<Map<String, String>> list = new ArrayList<>();
         try {
@@ -104,7 +129,7 @@ public class CsvParser {
 
             if (lines.size() <= 1) {
                 reader.close();
-                System.out.println("Invalid length");
+                System.out.println("Empty Csv file");
                 return list;
             }
 
@@ -139,35 +164,22 @@ public class CsvParser {
     }
 
     public boolean saveToCsv(List<Map<String, String>> content) {
-        try {
-            FileWriter writer = new FileWriter(filePath);
-            String tableHeader = "";
-
-            for (int i = 0; i < validFields.size(); i++) tableHeader +=
-                (i != 0 ? ",\"" : "") + denormalizeColVal(validFields.get(i).name);
-
-            writer.write(tableHeader);
-            writer.append("\n");
+        try (FileWriter writer = new FileWriter(filePath)) {
+            List<String> headers = new ArrayList<>();
+            for (CsvFields field : validFields) {
+                headers.add(denormalizeColVal(field.name));
+            }
+            writer.write(String.join(",", headers));
+            writer.write(System.lineSeparator());
 
             for (Map<String, String> map : content) {
-                String mapString = "";
-                for (int i = 0; i < validFields.size(); i++) {
-                    String mapVal = map.get(validFields.get(i).name);
-                    mapString +=
-                        (i != 0 ? ",\"" : "") + denormalizeColVal(mapVal != null ? mapVal : "");
+                List<String> values = new ArrayList<>();
+                for (CsvFields field : validFields) {
+                    values.add(denormalizeColVal(map.get(field.name)));
                 }
-                writer.write(mapString);
-                writer.append("\n");
+                writer.write(String.join(",", values));
+                writer.write(System.lineSeparator());
             }
-
-            try {
-                writer.flush();
-            } catch (Exception e) {
-                return false;
-            }finally{
-                writer.close();
-            }
-
             return true;
         } catch (Exception e) {
             e.printStackTrace();
