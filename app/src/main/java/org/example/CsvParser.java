@@ -54,7 +54,12 @@ public class CsvParser {
         List<String> quotes = new ArrayList<>();
 
         for (String v: rowString.split("")){
-            if (!v.equals(",")) currentParsingVal += v;
+            if (
+                (!v.equals(",") || 
+                    (v.equals(",") && quotes.size() != 0)) && 
+                !v.equals("\"")
+            ) 
+            currentParsingVal += v;
             else if (v.equals(",") && quotes.size() == 0) {
                 parsedRow.add(currentParsingVal);
                 currentParsingVal = "";
@@ -143,7 +148,7 @@ public class CsvParser {
             }finally{
                 writer.close();
             }
-            
+
             return true;
         } catch (Exception e) {
             return false;
