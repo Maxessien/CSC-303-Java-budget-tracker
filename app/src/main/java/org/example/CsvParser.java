@@ -3,7 +3,6 @@ package org.example;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,14 +36,25 @@ public class CsvParser {
         for (int i = 0; i < fields.size(); i++) {
             int idx = i;
             if (
-                validFields
+                !validFields
                     .stream()
                     .anyMatch(
-                        val -> val.name == fields.get(idx) || val.isNullable
+                        val -> val.name.equals(fields.get(idx)) || val.isNullable
                     )
             ) return false;
         }
         return true;
+    }
+
+    private String normalizeColVal(String colVal) {
+        String newString = colVal.replace("\"\"", "\"");
+
+        if (newString.isBlank()) return newString;
+
+        if (newString.startsWith("\"")) newString = newString.substring(1, newString.length());
+        if (newString.endsWith("\"")) newString = newString.substring(0, newString.length() - 1);
+        
+        return newString;
     }
 
     private List<String> parseRow(String rowString){
@@ -55,13 +65,12 @@ public class CsvParser {
 
         for (String v: rowString.split("")){
             if (
-                (!v.equals(",") || 
-                    (v.equals(",") && quotes.size() != 0)) && 
-                !v.equals("\"")
+                !v.equals(",") || 
+                (v.equals(",") && quotes.size() != 0)
             ) 
             currentParsingVal += v;
             else if (v.equals(",") && quotes.size() == 0) {
-                parsedRow.add(currentParsingVal);
+                parsedRow.add(normalizeColVal(currentParsingVal));
                 currentParsingVal = "";
             };
 
@@ -71,7 +80,7 @@ public class CsvParser {
             };
         }
 
-        parsedRow.add(currentParsingVal);
+        parsedRow.add(normalizeColVal(currentParsingVal));
 
         return parsedRow;
     }
