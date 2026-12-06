@@ -14,7 +14,6 @@ class TransactionList {
     private List<Transaction> transactions;
 
     TransactionList(Path dataDirectory, CategoryList categories) {
-        this.categories = categories;
         parser = new CsvParser(
             dataDirectory.resolve(FILE_NAME).toAbsolutePath().toString(),
             List.of(
@@ -100,7 +99,7 @@ class TransactionList {
         boolean saved = parser.saveToCsv(
             records.stream()
                 .map(transaction -> Map.of(
-                    "Category", transaction.category.name,
+                    "Category ID", Integer.toString(transaction.categoryId),
                     "Amount", Double.toString(transaction.amount),
                     "Type", transaction.type,
                     "Date", transaction.date.toString(),

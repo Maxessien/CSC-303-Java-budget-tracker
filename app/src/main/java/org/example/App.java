@@ -6,7 +6,8 @@ package org.example;
 public class App {
   
     public static void main(String[] args) {
-        BudgetTracker budgetTracker = new BudgetTracker()
+        // Auto loads csv files from disk
+        BudgetTracker budgetTracker = new BudgetTracker();
 
         
     }

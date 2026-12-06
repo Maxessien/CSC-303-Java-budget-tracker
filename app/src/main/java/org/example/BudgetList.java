@@ -13,7 +13,6 @@ class BudgetList {
     private List<Budget> budgets;
 
     BudgetList(Path dataDirectory, CategoryList categories) {
-        this.categories = categories;
         parser = new CsvParser(
             dataDirectory.resolve(FILE_NAME).toAbsolutePath().toString(),
             List.of(
@@ -92,7 +91,7 @@ class BudgetList {
         boolean saved = parser.saveToCsv(
             records.stream()
                 .map(budget -> Map.of(
-                    "Category", budget.category.name,
+                    "Category ID", Integer.toString(budget.categoryId),
                     "Amount", Double.toString(budget.amount),
                     "Period", budget.period,
                     "ID", Integer.toString(budget.id)
