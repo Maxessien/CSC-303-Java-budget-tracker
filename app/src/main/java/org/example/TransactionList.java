@@ -55,9 +55,6 @@ class TransactionList {
     boolean update(Transaction updatedTransaction) {
         int index = indexOf(updatedTransaction.id);
         if (index < 0) return false;
-        Category category = categories.findById(updatedTransaction.category.id)
-            .orElseThrow(() -> new IllegalArgumentException("Unknown transaction category"));
-
         List<Transaction> updatedTransactions = new ArrayList<>(transactions);
         updatedTransactions.set(
             index,
@@ -65,7 +62,7 @@ class TransactionList {
                 updatedTransaction.id,
                 updatedTransaction.type,
                 updatedTransaction.amount,
-                category,
+                updatedTransaction.categoryId,
                 updatedTransaction.date,
                 updatedTransaction.description
             )
@@ -84,31 +81,6 @@ class TransactionList {
         save(updatedTransactions);
         transactions = updatedTransactions;
         return true;
-    }
-
-    boolean usesCategory(int id) {
-        return transactions.stream()
-            .anyMatch(transaction -> transaction.category.id == id);
-    }
-
-    void replaceCategory(Category replacement, boolean persist) {
-        List<Transaction> updatedTransactions = new ArrayList<>(transactions.size());
-        for (Transaction transaction : transactions) {
-            updatedTransactions.add(
-                transaction.category.id == replacement.id
-                    ? new Transaction(
-                        transaction.id,
-                        transaction.type,
-                        transaction.amount,
-                        replacement,
-                        transaction.date,
-                        transaction.description
-                    )
-                    : transaction
-            );
-        }
-        if (persist) save(updatedTransactions);
-        transactions = updatedTransactions;
     }
 
     private int indexOf(int id) {

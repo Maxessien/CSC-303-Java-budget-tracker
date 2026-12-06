@@ -48,15 +48,13 @@ class BudgetList {
     boolean update(Budget updatedBudget) {
         int index = indexOf(updatedBudget.id);
         if (index < 0) return false;
-        Category category = categories.findById(updatedBudget.category.id)
-            .orElseThrow(() -> new IllegalArgumentException("Unknown budget category"));
-
+        
         List<Budget> updatedBudgets = new ArrayList<>(budgets);
         updatedBudgets.set(
             index,
             new Budget(
                 updatedBudget.id,
-                category,
+                updatedBudget.categoryId,
                 updatedBudget.amount,
                 updatedBudget.period
             )
@@ -75,23 +73,6 @@ class BudgetList {
         save(updatedBudgets);
         budgets = updatedBudgets;
         return true;
-    }
-
-    boolean usesCategory(int id) {
-        return budgets.stream().anyMatch(budget -> budget.category.id == id);
-    }
-
-    void replaceCategory(Category replacement, boolean persist) {
-        List<Budget> updatedBudgets = new ArrayList<>(budgets.size());
-        for (Budget budget : budgets) {
-            updatedBudgets.add(
-                budget.category.id == replacement.id
-                    ? new Budget(budget.id, replacement, budget.amount, budget.period)
-                    : budget
-            );
-        }
-        if (persist) save(updatedBudgets);
-        budgets = updatedBudgets;
     }
 
     private int indexOf(int id) {

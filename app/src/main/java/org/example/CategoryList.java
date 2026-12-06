@@ -44,12 +44,6 @@ class CategoryList {
             .findFirst();
     }
 
-    Optional<Category> findByName(String name) {
-        return categories.stream()
-            .filter(category -> category.name.equals(name))
-            .findFirst();
-    }
-
     boolean update(Category updatedCategory) {
         int index = indexOf(updatedCategory.id);
         if (index < 0) return false;
