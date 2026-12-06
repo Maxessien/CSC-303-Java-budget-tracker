@@ -10,7 +10,6 @@ class BudgetList {
 
     private static final String FILE_NAME = "budget.csv";
     private final CsvParser parser;
-    private final CategoryList categories;
     private List<Budget> budgets;
 
     BudgetList(Path dataDirectory, CategoryList categories) {
@@ -18,7 +17,7 @@ class BudgetList {
         parser = new CsvParser(
             dataDirectory.resolve(FILE_NAME).toAbsolutePath().toString(),
             List.of(
-                new CsvFields("Category", false),
+                new CsvFields("Category ID", false),
                 new CsvFields("Amount", false),
                 new CsvFields("Period", false),
                 new CsvFields("ID", false)
@@ -27,14 +26,10 @@ class BudgetList {
         initializeFile();
         budgets = new ArrayList<>();
         for (Map<String, String> row : parser.load()) {
-            Category category = categories.findByName(row.get("Category"))
-                .orElseThrow(() -> new IllegalArgumentException(
-                    "Unknown budget category: " + row.get("Category")
-                ));
             budgets.add(
                 new Budget(
                     Integer.parseInt(row.get("ID")),
-                    category,
+                    Integer.parseInt(row.get("Category ID")),
                     Double.parseDouble(row.get("Amount")),
                     row.get("Period")
                 )

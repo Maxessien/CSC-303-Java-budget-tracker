@@ -16,16 +16,16 @@ class Transaction {
     int id;
     String type;
     double amount;
-    Category category;
+    int categoryId;
     LocalDate date;
     String description;
 
-    Transaction(int id, String type, double amount, Category category,
+    Transaction(int id, String type, double amount, int categoryId,
                 LocalDate date, String description) {
         this.id = id;
         this.type = type;
         this.amount = amount;
-        this.category = category;
+        this.categoryId = categoryId;
         this.date = date;
         this.description = description;
     }
@@ -33,13 +33,13 @@ class Transaction {
 
 class Budget {
     int id;
-    Category category;
+    int categoryId;
     double amount;
     String period;
 
-    Budget(int id, Category category, double amount, String period) {
+    Budget(int id, int categoryId, double amount, String period) {
         this.id = id;
-        this.category = category;
+        this.categoryId = categoryId;
         this.amount = amount;
         this.period = period;
     }

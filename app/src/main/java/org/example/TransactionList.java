@@ -11,7 +11,6 @@ class TransactionList {
 
     private static final String FILE_NAME = "transactions.csv";
     private final CsvParser parser;
-    private final CategoryList categories;
     private List<Transaction> transactions;
 
     TransactionList(Path dataDirectory, CategoryList categories) {
@@ -19,7 +18,7 @@ class TransactionList {
         parser = new CsvParser(
             dataDirectory.resolve(FILE_NAME).toAbsolutePath().toString(),
             List.of(
-                new CsvFields("Category", false),
+                new CsvFields("Category ID", false),
                 new CsvFields("Amount", false),
                 new CsvFields("Type", false),
                 new CsvFields("Date", false),
@@ -30,16 +29,12 @@ class TransactionList {
         initializeFile();
         transactions = new ArrayList<>();
         for (Map<String, String> row : parser.load()) {
-            Category category = categories.findByName(row.get("Category"))
-                .orElseThrow(() -> new IllegalArgumentException(
-                    "Unknown transaction category: " + row.get("Category")
-                ));
             transactions.add(
                 new Transaction(
                     Integer.parseInt(row.get("ID")),
                     row.get("Type"),
                     Double.parseDouble(row.get("Amount")),
-                    category,
+                    Integer.parseInt(row.get("Category ID")),
                     LocalDate.parse(row.get("Date")),
                     row.get("Description")
                 )
