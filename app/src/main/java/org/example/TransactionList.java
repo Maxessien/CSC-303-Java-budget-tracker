@@ -12,6 +12,7 @@ class TransactionList {
     private static final String FILE_NAME = "transactions.csv";
     private final CsvParser parser;
     private List<Transaction> transactions;
+    private int lastId = 0;
 
     TransactionList(Path dataDirectory, CategoryList categories) {
         parser = new CsvParser(
@@ -28,9 +29,11 @@ class TransactionList {
         initializeFile();
         transactions = new ArrayList<>();
         for (Map<String, String> row : parser.load()) {
+            int id = Integer.parseInt(row.get("ID"));
+            if (id > lastId) lastId = id;
             transactions.add(
                 new Transaction(
-                    Integer.parseInt(row.get("ID")),
+                    id,
                     row.get("Type"),
                     Double.parseDouble(row.get("Amount")),
                     Integer.parseInt(row.get("Category ID")),
@@ -49,6 +52,22 @@ class TransactionList {
         return transactions.stream()
             .filter(transaction -> transaction.id == id)
             .findFirst();
+    }
+
+    void add(Transaction transaction) {
+        lastId++;
+        Transaction addedTransaction = new Transaction(
+            lastId,
+            transaction.type,
+            transaction.amount,
+            transaction.categoryId,
+            transaction.date,
+            transaction.description
+        );
+        List<Transaction> updatedTransactions = new ArrayList<>(transactions);
+        updatedTransactions.add(addedTransaction);
+        save(updatedTransactions);
+        transactions = updatedTransactions;
     }
 
     boolean update(Transaction updatedTransaction) {
@@ -109,5 +128,9 @@ class TransactionList {
                 .toList()
         );
         if (!saved) throw new IllegalStateException("Could not save " + FILE_NAME);
+    }
+    
+    public void save(){
+        this.save(this.transactions);;
     }
 }

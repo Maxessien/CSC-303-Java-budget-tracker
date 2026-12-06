@@ -11,6 +11,7 @@ class BudgetList {
     private static final String FILE_NAME = "budget.csv";
     private final CsvParser parser;
     private List<Budget> budgets;
+    private int lastId = 0;
 
     BudgetList(Path dataDirectory, CategoryList categories) {
         parser = new CsvParser(
@@ -25,9 +26,11 @@ class BudgetList {
         initializeFile();
         budgets = new ArrayList<>();
         for (Map<String, String> row : parser.load()) {
+            int id = Integer.parseInt(row.get("ID"));
+            if (id > lastId) lastId = id;
             budgets.add(
                 new Budget(
-                    Integer.parseInt(row.get("ID")),
+                    id,
                     Integer.parseInt(row.get("Category ID")),
                     Double.parseDouble(row.get("Amount")),
                     row.get("Period")
@@ -42,6 +45,20 @@ class BudgetList {
 
     Optional<Budget> findById(int id) {
         return budgets.stream().filter(budget -> budget.id == id).findFirst();
+    }
+
+    void add(Budget budget) {
+        lastId++;
+        Budget addedBudget = new Budget(
+            lastId,
+            budget.categoryId,
+            budget.amount,
+            budget.period
+        );
+        List<Budget> updatedBudgets = new ArrayList<>(budgets);
+        updatedBudgets.add(addedBudget);
+        save(updatedBudgets);
+        budgets = updatedBudgets;
     }
 
     boolean update(Budget updatedBudget) {
@@ -99,5 +116,9 @@ class BudgetList {
                 .toList()
         );
         if (!saved) throw new IllegalStateException("Could not save " + FILE_NAME);
+    }
+
+    public void save(){
+        this.save(this.budgets);;
     }
 }

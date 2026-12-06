@@ -9,6 +9,11 @@ public class App {
         // Auto loads csv files from disk
         BudgetTracker budgetTracker = new BudgetTracker();
 
-        
+        Runtime.getRuntime().addShutdownHook(new Thread(()-> {
+            budgetTracker.budgets.save();
+            budgetTracker.categories.save();
+            budgetTracker.transactions.save();
+            budgetTracker.users.save();
+        }));
     }
 }

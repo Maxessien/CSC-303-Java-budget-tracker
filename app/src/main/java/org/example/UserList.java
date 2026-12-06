@@ -11,6 +11,7 @@ class UserList {
     private static final String FILE_NAME = "user.csv";
     private final CsvParser parser;
     private List<User> users;
+    private int lastId = 0;
 
     UserList(Path dataDirectory) {
         parser = new CsvParser(
@@ -20,7 +21,9 @@ class UserList {
         initializeFile();
         users = new ArrayList<>();
         for (Map<String, String> row : parser.load()) {
-            users.add(new User(Integer.parseInt(row.get("ID")), row.get("Name")));
+            int id = Integer.parseInt(row.get("ID"));
+            if (id > lastId) lastId = id;
+            users.add(new User(id, row.get("Name")));
         }
     }
 
@@ -30,6 +33,15 @@ class UserList {
 
     Optional<User> findById(int id) {
         return users.stream().filter(user -> user.id == id).findFirst();
+    }
+
+    void add(User user) {
+        lastId++;
+        User addedUser = new User(lastId, user.name);
+        List<User> updatedUsers = new ArrayList<>(users);
+        updatedUsers.add(addedUser);
+        save(updatedUsers);
+        users = updatedUsers;
     }
 
     boolean update(User updatedUser) {
@@ -77,5 +89,9 @@ class UserList {
                 .toList()
         );
         if (!saved) throw new IllegalStateException("Could not save " + FILE_NAME);
+    }
+    
+    public void save(){
+        this.save(this.users);;
     }
 }

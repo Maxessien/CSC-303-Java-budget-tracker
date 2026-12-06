@@ -11,6 +11,7 @@ class CategoryList {
     private static final String FILE_NAME = "categories.csv";
     private final CsvParser parser;
     private List<Category> categories;
+    private int lastId = 0;
 
     CategoryList(Path dataDirectory) {
         parser = new CsvParser(
@@ -24,9 +25,11 @@ class CategoryList {
         initializeFile();
         categories = new ArrayList<>();
         for (Map<String, String> row : parser.load()) {
+            int id = Integer.parseInt(row.get("ID"));
+            if (id > lastId) lastId = id;
             categories.add(
                 new Category(
-                    Integer.parseInt(row.get("ID")),
+                    id,
                     row.get("Name"),
                     row.get("Type")
                 )
@@ -42,6 +45,15 @@ class CategoryList {
         return categories.stream()
             .filter(category -> category.id == id)
             .findFirst();
+    }
+
+    void add(Category category) {
+        lastId++;
+        Category addedCategory = new Category(lastId, category.name, category.type);
+        List<Category> updatedCategories = new ArrayList<>(categories);
+        updatedCategories.add(addedCategory);
+        save(updatedCategories);
+        categories = updatedCategories;
     }
 
     boolean update(Category updatedCategory) {
@@ -93,5 +105,9 @@ class CategoryList {
                 .toList()
         );
         if (!saved) throw new IllegalStateException("Could not save " + FILE_NAME);
+    }
+    
+    public void save(){
+        this.save(this.categories);;
     }
 }
