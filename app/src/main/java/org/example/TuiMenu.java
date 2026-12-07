@@ -167,12 +167,14 @@ class TuiMenu {
         try {
             System.out.print("Category ID: ");
             int catId = Integer.parseInt(scanner.nextLine().trim());
-            if (tracker.categories.findById(catId).isEmpty()) {
+            Optional<Category> catOpt = tracker.categories.findById(catId);
+            if (catOpt.isEmpty()) {
                 System.out.println("Category ID not found.");
                 return;
             }
-            System.out.print("Type (Income/Expense): ");
-            String type = scanner.nextLine().trim();
+            String type = catOpt.get().type;
+            System.out.printf("Type auto-set to: %s%n", type);
+
             System.out.print("Amount: ");
             double amount = Double.parseDouble(scanner.nextLine().trim());
             System.out.print("Description: ");
@@ -217,14 +219,12 @@ class TuiMenu {
             System.out.printf("New Category ID [%d] (Enter to keep): ", existing.categoryId);
             String catInput = scanner.nextLine().trim();
             int catId = catInput.isEmpty() ? existing.categoryId : Integer.parseInt(catInput);
-            if (tracker.categories.findById(catId).isEmpty()) {
+            Optional<Category> catOpt = tracker.categories.findById(catId);
+            if (catOpt.isEmpty()) {
                 System.out.println("Category ID not found. Update cancelled.");
                 return;
             }
-
-            System.out.printf("New Type [%s] (Enter to keep): ", existing.type);
-            String type = scanner.nextLine().trim();
-            if (type.isEmpty()) type = existing.type;
+            String type = catOpt.get().type;
 
             System.out.printf("New Amount [%.2f] (Enter to keep): ", existing.amount);
             String amtInput = scanner.nextLine().trim();
