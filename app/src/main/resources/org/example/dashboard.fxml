@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.DashboardController"
+            stylesheets="@styles.css">
+
+    <top>
+        <HBox spacing="20" styleClass="summary-bar">
+            <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+            <VBox styleClass="card">
+                <Label text="Total Balance" styleClass="card-title"/>
+                <Label fx:id="balanceLabel" text="₦0.00" styleClass="card-value"/>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="Total Income" styleClass="card-title"/>
+                <Label fx:id="incomeLabel" text="₦0.00" styleClass="card-value-income"/>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="Total Expenses" styleClass="card-title"/>
+                <Label fx:id="expenseLabel" text="₦0.00" styleClass="card-value-expense"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" prefWidth="260" styleClass="form-panel">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Add Transaction" styleClass="section-title"/>
+            <TextField fx:id="descriptionField" promptText="Description"/>
+            <TextField fx:id="amountField" promptText="Amount"/>
+            <ComboBox fx:id="categoryBox" promptText="Category" maxWidth="Infinity"/>
+            <ComboBox fx:id="typeBox" promptText="Type" maxWidth="Infinity"/>
+            <DatePicker fx:id="datePicker" maxWidth="Infinity"/>
+            <Button text="Add Entry" onAction="#handleAddTransaction" maxWidth="Infinity" styleClass="primary-btn"/>
+            <Button text="Delete Selected" onAction="#handleDeleteTransaction" maxWidth="Infinity"/>
+            <Label fx:id="statusLabel" styleClass="status-text" wrapText="true"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="20" right="20" bottom="20" left="0"/></padding>
+            <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="dateCol" text="Date" prefWidth="110"/>
+                    <TableColumn fx:id="descCol" text="Description" prefWidth="200"/>
+                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="120"/>
+                    <TableColumn fx:id="typeCol" text="Type" prefWidth="90"/>
+                    <TableColumn fx:id="amountCol" text="Amount" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
