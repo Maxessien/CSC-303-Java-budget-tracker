@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Scanner;
+import com.github.freva.asciitable.AsciiTable;
+import com.github.freva.asciitable.Column;
+import com.github.freva.asciitable.HorizontalAlign;
 
 class TuiMenu {
 
@@ -80,10 +83,11 @@ class TuiMenu {
             System.out.println("No categories yet.");
             return;
         }
-        System.out.println("\nID | Name | Type");
-        for (Category c : list) {
-            System.out.printf("%d | %s | %s%n", c.id, c.name, c.type);
-        }
+        System.out.println(AsciiTable.getTable(list, List.of(
+            new Column().header("ID").dataAlign(HorizontalAlign.RIGHT).with(c -> Integer.toString(c.id)),
+            new Column().header("Name").dataAlign(HorizontalAlign.LEFT).with(c -> c.name),
+            new Column().header("Type").dataAlign(HorizontalAlign.CENTER).with(c -> c.type)
+        )));
     }
 
     private void updateCategory() {
@@ -195,11 +199,18 @@ class TuiMenu {
             System.out.println("No transactions yet.");
             return;
         }
-        System.out.println("\nID | Date | Type | CatID | Amount | Description");
-        for (Transaction t : list) {
-            System.out.printf("%d | %s | %s | %d | %.2f | %s%n",
-                t.id, t.date, t.type, t.categoryId, t.amount, t.description);
-        }
+        System.out.println(AsciiTable.getTable(list, List.of(
+            new Column().header("ID").dataAlign(HorizontalAlign.RIGHT).with(t -> Integer.toString(t.id)),
+            new Column().header("Date").dataAlign(HorizontalAlign.CENTER).with(t -> t.date.toString()),
+            new Column().header("Type").dataAlign(HorizontalAlign.CENTER).with(t -> t.type),
+            new Column().header("Category").dataAlign(HorizontalAlign.LEFT).with(t ->
+                tracker.categories.findById(t.categoryId).map(c -> c.name).orElse("Unknown")
+            ),
+            new Column().header("Amount").dataAlign(HorizontalAlign.RIGHT).with(t -> String.format("%.2f", t.amount)),
+            new Column().header("Description").dataAlign(HorizontalAlign.LEFT).with(t ->
+                t.description.length() > 40 ? t.description.substring(0, 37) + "..." : t.description
+            )
+        )));
     }
 
     private void updateTransaction() {
@@ -317,15 +328,16 @@ class TuiMenu {
             System.out.println("No budgets set yet.");
             return;
         }
-        System.out.println("\nID | Category | Period | Limit");
-        for (Budget b : list) {
-            String catName = tracker.categories.findById(b.categoryId)
-                .map(c -> c.name)
-                .orElse("Unknown (" + b.categoryId + ")");
-            System.out.printf("%d | %s | %s | %.2f%n", b.id, catName, b.period, b.amount);
-        }
+        System.out.println(AsciiTable.getTable(list, List.of(
+            new Column().header("ID").dataAlign(HorizontalAlign.RIGHT).with(b -> Integer.toString(b.id)),
+            new Column().header("Category").dataAlign(HorizontalAlign.LEFT).with(b ->
+                tracker.categories.findById(b.categoryId).map(c -> c.name).orElse("Unknown")
+            ),
+            new Column().header("Period").dataAlign(HorizontalAlign.CENTER).with(b -> b.period),
+            new Column().header("Limit").dataAlign(HorizontalAlign.RIGHT).with(b -> String.format("%.2f", b.amount))
+        )));
     }
-
+    
     private void updateBudget() {
         viewBudgets();
         if (tracker.budgets.getAll().isEmpty()) return;
