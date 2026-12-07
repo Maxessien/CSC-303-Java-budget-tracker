@@ -25,7 +25,7 @@ javafx {
 }
 
 application {
-    mainClass = "org.example.App"
+    mainClass = "org.example.BudgetApp"
 }
 
 tasks.named<Test>("test") {
