@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.DashboardController"
+            stylesheets="@styles.css">
+
+    <top>
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="summary-bar">
+            <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+            <VBox styleClass="card">
+                <Label text="Total Balance" styleClass="card-title"/>
+                <Label fx:id="balanceLabel" text="₦0.00" styleClass="card-value"/>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="Total Income" styleClass="card-title"/>
+                <Label fx:id="incomeLabel" text="₦0.00" styleClass="card-value-income"/>
+            </VBox>
+            <VBox styleClass="card">
+                <Label text="Total Expenses" styleClass="card-title"/>
+                <Label fx:id="expenseLabel" text="₦0.00" styleClass="card-value-expense"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="6" styleClass="card">
+                <Label text="Active User" styleClass="card-title"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="userBox" prefWidth="135" promptText="Select user"/>
+                    <TextField fx:id="newUserField" prefWidth="115" promptText="New user"/>
+                    <Button text="Add" onAction="#handleAddUser" styleClass="primary-btn"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Transactions">
+                <BorderPane>
+                    <left>
+                        <VBox spacing="10" prefWidth="250" styleClass="form-panel">
+                            <padding><Insets top="20" right="16" bottom="20" left="20"/></padding>
+                            <Label text="Transaction Details" styleClass="section-title"/>
+                            <TextField fx:id="descriptionField" promptText="Description"/>
+                            <TextField fx:id="amountField" promptText="Amount"/>
+                            <ComboBox fx:id="categoryBox" promptText="Category" maxWidth="Infinity"/>
+                            <ComboBox fx:id="typeBox" promptText="Type" maxWidth="Infinity"/>
+                            <DatePicker fx:id="datePicker" maxWidth="Infinity"/>
+                            <Button text="Add Entry" onAction="#handleAddTransaction" maxWidth="Infinity" styleClass="primary-btn"/>
+                            <HBox spacing="8">
+                                <Button text="Update" onAction="#handleUpdateTransaction" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="secondary-btn"/>
+                                <Button text="Delete" onAction="#handleDeleteTransaction" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="danger-btn"/>
+                            </HBox>
+                            <Button text="Clear Form" onAction="#handleClearTransactionForm" maxWidth="Infinity"/>
+                            <Label fx:id="statusLabel" styleClass="status-text" wrapText="true"/>
+                        </VBox>
+                    </left>
+
+                    <center>
+                        <VBox spacing="10">
+                            <padding><Insets top="20" right="20" bottom="20" left="0"/></padding>
+                            <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="dateCol" text="Date" prefWidth="110"/>
+                                    <TableColumn fx:id="descCol" text="Description" prefWidth="220"/>
+                                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="130"/>
+                                    <TableColumn fx:id="typeCol" text="Type" prefWidth="95"/>
+                                    <TableColumn fx:id="amountCol" text="Amount" prefWidth="130"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <Tab text="Expenses">
+                <HBox spacing="20">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Expense History" styleClass="section-title"/>
+                        <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="expDateCol" text="Date" prefWidth="105"/>
+                                <TableColumn fx:id="expDescCol" text="Description" prefWidth="180"/>
+                                <TableColumn fx:id="expCategoryCol" text="Category" prefWidth="120"/>
+                                <TableColumn fx:id="expAmountCol" text="Amount" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <VBox spacing="10" prefWidth="340">
+                        <Label text="Expense Breakdown" styleClass="section-title"/>
+                        <PieChart fx:id="expenseChart" labelsVisible="true" legendVisible="true" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <Tab text="Budgets">
+                <BorderPane>
+                    <left>
+                        <VBox spacing="10" prefWidth="250" styleClass="form-panel">
+                            <padding><Insets top="20" right="16" bottom="20" left="20"/></padding>
+                            <Label text="Budget Limit" styleClass="section-title"/>
+                            <ComboBox fx:id="budgetCategoryBox" promptText="Category" maxWidth="Infinity"/>
+                            <TextField fx:id="budgetAmountField" promptText="Limit Amount"/>
+                            <ComboBox fx:id="budgetPeriodBox" promptText="Period" maxWidth="Infinity"/>
+                            <Button text="Add Budget" onAction="#handleAddBudget" maxWidth="Infinity" styleClass="primary-btn"/>
+                            <HBox spacing="8">
+                                <Button text="Update" onAction="#handleUpdateBudget" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="secondary-btn"/>
+                                <Button text="Delete" onAction="#handleDeleteBudget" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="danger-btn"/>
+                            </HBox>
+                            <Label fx:id="budgetStatusLabel" styleClass="status-text" wrapText="true"/>
+                        </VBox>
+                    </left>
+
+                    <center>
+                        <VBox spacing="10">
+                            <padding><Insets top="20" right="20" bottom="20" left="0"/></padding>
+                            <TableView fx:id="budgetTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="budgetCategoryCol" text="Category" prefWidth="130"/>
+                                    <TableColumn fx:id="budgetPeriodCol" text="Period" prefWidth="100"/>
+                                    <TableColumn fx:id="budgetLimitCol" text="Limit" prefWidth="120"/>
+                                    <TableColumn fx:id="budgetSpentCol" text="Spent" prefWidth="120"/>
+                                    <TableColumn fx:id="budgetRemainingCol" text="Remaining" prefWidth="120"/>
+                                    <TableColumn fx:id="budgetStateCol" text="Status" prefWidth="110"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
