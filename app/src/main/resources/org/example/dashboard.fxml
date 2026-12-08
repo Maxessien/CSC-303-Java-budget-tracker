@@ -10,7 +10,7 @@
             stylesheets="@styles.css">
 
     <top>
-        <HBox spacing="20" styleClass="summary-bar">
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="summary-bar">
             <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
             <VBox styleClass="card">
                 <Label text="Total Balance" styleClass="card-title"/>
@@ -23,6 +23,17 @@
             <VBox styleClass="card">
                 <Label text="Total Expenses" styleClass="card-title"/>
                 <Label fx:id="expenseLabel" text="₦0.00" styleClass="card-value-expense"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="6" styleClass="card">
+                <Label text="Active User" styleClass="card-title"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="userBox" prefWidth="135" promptText="Select user"/>
+                    <TextField fx:id="newUserField" prefWidth="115" promptText="New user"/>
+                    <Button text="Add" onAction="#handleAddUser" styleClass="primary-btn"/>
+                </HBox>
             </VBox>
         </HBox>
     </top>
@@ -52,27 +63,41 @@
 
                     <center>
                         <VBox spacing="10">
-                            <padding><Insets top="20" right="16" bottom="20" left="0"/></padding>
+                            <padding><Insets top="20" right="20" bottom="20" left="0"/></padding>
                             <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
                                 <columns>
-                                    <TableColumn fx:id="dateCol" text="Date" prefWidth="95"/>
-                                    <TableColumn fx:id="descCol" text="Description" prefWidth="170"/>
-                                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="105"/>
-                                    <TableColumn fx:id="typeCol" text="Type" prefWidth="80"/>
-                                    <TableColumn fx:id="amountCol" text="Amount" prefWidth="110"/>
+                                    <TableColumn fx:id="dateCol" text="Date" prefWidth="110"/>
+                                    <TableColumn fx:id="descCol" text="Description" prefWidth="220"/>
+                                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="130"/>
+                                    <TableColumn fx:id="typeCol" text="Type" prefWidth="95"/>
+                                    <TableColumn fx:id="amountCol" text="Amount" prefWidth="130"/>
                                 </columns>
                             </TableView>
                         </VBox>
                     </center>
-
-                    <right>
-                        <VBox spacing="10" prefWidth="280">
-                            <padding><Insets top="20" right="20" bottom="20" left="0"/></padding>
-                            <Label text="Expense Breakdown" styleClass="section-title"/>
-                            <PieChart fx:id="expenseChart" labelsVisible="false" legendVisible="true" VBox.vgrow="ALWAYS"/>
-                        </VBox>
-                    </right>
                 </BorderPane>
+            </Tab>
+
+            <Tab text="Expenses">
+                <HBox spacing="20">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Expense History" styleClass="section-title"/>
+                        <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="expDateCol" text="Date" prefWidth="105"/>
+                                <TableColumn fx:id="expDescCol" text="Description" prefWidth="180"/>
+                                <TableColumn fx:id="expCategoryCol" text="Category" prefWidth="120"/>
+                                <TableColumn fx:id="expAmountCol" text="Amount" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <VBox spacing="10" prefWidth="340">
+                        <Label text="Expense Breakdown" styleClass="section-title"/>
+                        <PieChart fx:id="expenseChart" labelsVisible="true" legendVisible="true" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
             </Tab>
 
             <Tab text="Budgets">
