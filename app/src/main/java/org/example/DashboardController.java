@@ -2,6 +2,7 @@ package org.example;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -20,12 +21,16 @@ public class DashboardController {
 
     private BudgetTracker budgetTracker;
     private final ObservableList<Transaction> transactionRows = FXCollections.observableArrayList();
+    private final ObservableList<Transaction> expenseRows = FXCollections.observableArrayList();
     private final ObservableList<Budget> budgetRows = FXCollections.observableArrayList();
 
     @FXML private Label balanceLabel;
     @FXML private Label incomeLabel;
     @FXML private Label expenseLabel;
     @FXML private Label statusLabel;
+
+    @FXML private ComboBox<User> userBox;
+    @FXML private TextField newUserField;
 
     @FXML private TextField descriptionField;
     @FXML private TextField amountField;
@@ -39,6 +44,12 @@ public class DashboardController {
     @FXML private TableColumn<Transaction, String> categoryCol;
     @FXML private TableColumn<Transaction, String> typeCol;
     @FXML private TableColumn<Transaction, String> amountCol;
+
+    @FXML private TableView<Transaction> expenseTable;
+    @FXML private TableColumn<Transaction, String> expDateCol;
+    @FXML private TableColumn<Transaction, String> expDescCol;
+    @FXML private TableColumn<Transaction, String> expCategoryCol;
+    @FXML private TableColumn<Transaction, String> expAmountCol;
     @FXML private PieChart expenseChart;
 
     @FXML private ComboBox<Category> budgetCategoryBox;
@@ -59,6 +70,18 @@ public class DashboardController {
         typeBox.setItems(FXCollections.observableArrayList("Income", "Expense"));
         budgetPeriodBox.setItems(FXCollections.observableArrayList("Weekly", "Monthly", "Yearly"));
         datePicker.setValue(LocalDate.now());
+
+        userBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(User user) {
+                return user == null ? "" : user.name;
+            }
+
+            @Override
+            public User fromString(String string) {
+                return null;
+            }
+        });
 
         StringConverter<Category> categoryConverter = new StringConverter<>() {
             @Override
@@ -81,6 +104,11 @@ public class DashboardController {
         amountCol.setCellValueFactory(cell -> new SimpleStringProperty(String.format("₦%,.2f", cell.getValue().amount)));
         categoryCol.setCellValueFactory(cell -> new SimpleStringProperty(getCategoryName(cell.getValue().categoryId)));
 
+        expDateCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().date.toString()));
+        expDescCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().description));
+        expCategoryCol.setCellValueFactory(cell -> new SimpleStringProperty(getCategoryName(cell.getValue().categoryId)));
+        expAmountCol.setCellValueFactory(cell -> new SimpleStringProperty(String.format("₦%,.2f", cell.getValue().amount)));
+
         budgetCategoryCol.setCellValueFactory(cell -> new SimpleStringProperty(getCategoryName(cell.getValue().categoryId)));
         budgetPeriodCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().period));
         budgetLimitCol.setCellValueFactory(cell -> new SimpleStringProperty(String.format("₦%,.2f", cell.getValue().amount)));
@@ -95,6 +123,7 @@ public class DashboardController {
         });
 
         transactionTable.setItems(transactionRows);
+        expenseTable.setItems(expenseRows);
         budgetTable.setItems(budgetRows);
 
         transactionTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, selected) -> {
@@ -119,11 +148,35 @@ public class DashboardController {
     public void setBudgetTracker(BudgetTracker budgetTracker) {
         this.budgetTracker = budgetTracker;
         seedDefaultCategoriesIfEmpty();
+        seedDefaultUserIfEmpty();
+
+        List<User> allUsers = budgetTracker.users.getAll();
+        userBox.setItems(FXCollections.observableArrayList(allUsers));
+        if (!allUsers.isEmpty()) {
+            userBox.setValue(allUsers.get(0));
+        }
+
         ObservableList<Category> categories = FXCollections.observableArrayList(budgetTracker.categories.getAll());
         categoryBox.setItems(categories);
         budgetCategoryBox.setItems(categories);
         refreshAll();
         statusLabel.setText("Loaded " + transactionRows.size() + " transaction(s).");
+    }
+
+    @FXML
+    private void handleAddUser() {
+        String name = newUserField.getText().trim();
+        if (name.isEmpty()) {
+            statusLabel.setText("Enter a user name.");
+            return;
+        }
+
+        budgetTracker.users.add(new User(0, name));
+        List<User> allUsers = budgetTracker.users.getAll();
+        userBox.setItems(FXCollections.observableArrayList(allUsers));
+        userBox.setValue(allUsers.get(allUsers.size() - 1));
+        newUserField.clear();
+        statusLabel.setText("User \"" + name + "\" added.");
     }
 
     @FXML
@@ -277,6 +330,12 @@ public class DashboardController {
         }
     }
 
+    private void seedDefaultUserIfEmpty() {
+        if (budgetTracker.users.getAll().isEmpty()) {
+            budgetTracker.users.add(new User(0, "Default User"));
+        }
+    }
+
     private String getCategoryName(int categoryId) {
         return budgetTracker.categories.findById(categoryId)
             .map(c -> c.name)
@@ -292,6 +351,11 @@ public class DashboardController {
 
     private void refreshAll() {
         transactionRows.setAll(budgetTracker.transactions.getAll());
+        expenseRows.setAll(
+            transactionRows.stream()
+                .filter(t -> "Expense".equalsIgnoreCase(t.type))
+                .toList()
+        );
         budgetRows.setAll(budgetTracker.budgets.getAll());
 
         double income = transactionRows.stream()
@@ -299,8 +363,7 @@ public class DashboardController {
             .mapToDouble(t -> t.amount)
             .sum();
 
-        double expense = transactionRows.stream()
-            .filter(t -> "Expense".equalsIgnoreCase(t.type))
+        double expense = expenseRows.stream()
             .mapToDouble(t -> t.amount)
             .sum();
 
@@ -309,11 +372,9 @@ public class DashboardController {
         balanceLabel.setText(String.format("₦%,.2f", income - expense));
 
         Map<String, Double> expensesByCategory = new HashMap<>();
-        for (Transaction t : transactionRows) {
-            if ("Expense".equalsIgnoreCase(t.type)) {
-                String name = getCategoryName(t.categoryId);
-                expensesByCategory.merge(name, t.amount, Double::sum);
-            }
+        for (Transaction t : expenseRows) {
+            String name = getCategoryName(t.categoryId);
+            expensesByCategory.merge(name, t.amount, Double::sum);
         }
 
         ObservableList<PieChart.Data> chartData = FXCollections.observableArrayList();
